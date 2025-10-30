@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "mcONXUtJVcI=",
+  "dgSpecHash": "/flHNjZHoTc=",
   "success": true,
   "projectFilePath": "/workspaces/auth-micro/auth-service/src/AuthService.Api/AuthService.Api.csproj",
   "expectedPackageFiles": [
@@ -29,7 +29,6 @@
     "/home/codespace/.nuget/packages/microsoft.entityframeworkcore.analyzers/8.0.0/microsoft.entityframeworkcore.analyzers.8.0.0.nupkg.sha512",
     "/home/codespace/.nuget/packages/microsoft.entityframeworkcore.design/8.0.0/microsoft.entityframeworkcore.design.8.0.0.nupkg.sha512",
     "/home/codespace/.nuget/packages/microsoft.entityframeworkcore.relational/8.0.0/microsoft.entityframeworkcore.relational.8.0.0.nupkg.sha512",
-    "/home/codespace/.nuget/packages/microsoft.entityframeworkcore.tools/8.0.0/microsoft.entityframeworkcore.tools.8.0.0.nupkg.sha512",
     "/home/codespace/.nuget/packages/microsoft.extensions.caching.abstractions/8.0.0/microsoft.extensions.caching.abstractions.8.0.0.nupkg.sha512",
     "/home/codespace/.nuget/packages/microsoft.extensions.caching.memory/8.0.0/microsoft.extensions.caching.memory.8.0.0.nupkg.sha512",
     "/home/codespace/.nuget/packages/microsoft.extensions.configuration.abstractions/8.0.0/microsoft.extensions.configuration.abstractions.8.0.0.nupkg.sha512",
@@ -109,16 +108,5 @@
     "/home/codespace/.nuget/packages/system.windows.extensions/6.0.0/system.windows.extensions.6.0.0.nupkg.sha512",
     "/home/codespace/.nuget/packages/twilio/6.0.0/twilio.6.0.0.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1603",
-      "level": "Warning",
-      "warningLevel": 1,
-      "message": "AuthService.Api depends on Oracle.EntityFrameworkCore (>= 8.0.0) but Oracle.EntityFrameworkCore 8.0.0 was not found. An approximate best match of Oracle.EntityFrameworkCore 8.21.121 was resolved.",
-      "libraryId": "Oracle.EntityFrameworkCore",
-      "targetGraphs": [
-        "net8.0"
-      ]
-    }
-  ]
+  "logs": []
 }
