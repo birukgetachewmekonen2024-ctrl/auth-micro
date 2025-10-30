@@ -1,0 +1,36 @@
+auth:
+  name: auth-service
+  replicaCount: 2
+
+image:
+  repository: your-docker-repo/auth-service
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  pathType: Prefix
+  hosts:
+    - host: auth-service.yourdomain.com
+      paths:
+        - /
+  tls:
+    - secretName: auth-service-tls
+      hosts:
+        - auth-service.yourdomain.com
+
+resources: {}
+  
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
+database:
+  connectionString: "User Id=your_user;Password=your_password;Data Source=your_data_source;"
+  migrationsAssembly: "AuthService.Infrastructure"

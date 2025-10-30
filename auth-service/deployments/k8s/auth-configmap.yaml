@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: auth-config
+  namespace: auth-service
+data:
+  ConnectionStrings: |
+    DefaultConnection=User Id=<username>;Password=<password>;Data Source=<datasource>;
+  Jwt: |
+    {
+      "Key": "<your_jwt_secret_key>",
+      "Issuer": "<your_issuer>",
+      "Audience": "<your_audience>",
+      "ExpiryMinutes": "60"
+    }
+  Serilog: |
+    {
+      "MinimumLevel": "Information",
+      "WriteTo": [
+        {
+          "Name": "Console"
+        },
+        {
+          "Name": "File",
+          "Args": {
+            "path": "/logs/auth-service.log",
+            "rollingInterval": "Day"
+          }
+        }
+      ]
+    }
+  TwoFactor: |
+    {
+      "Enabled": "true",
+      "OtpExpiryMinutes": "5"
+    }

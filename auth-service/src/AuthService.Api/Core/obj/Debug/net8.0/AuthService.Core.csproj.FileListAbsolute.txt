@@ -1,0 +1,6 @@
+/workspaces/auth-micro/auth-service/src/AuthService.Core/obj/Debug/net8.0/AuthService.Core.csproj.AssemblyReference.cache
+/workspaces/auth-micro/auth-service/src/AuthService.Core/obj/Debug/net8.0/AuthService.Core.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/auth-micro/auth-service/src/AuthService.Core/obj/Debug/net8.0/AuthService.Core.AssemblyInfoInputs.cache
+/workspaces/auth-micro/auth-service/src/AuthService.Core/obj/Debug/net8.0/AuthService.Core.AssemblyInfo.cs
+/workspaces/auth-micro/auth-service/src/AuthService.Core/obj/Debug/net8.0/AuthService.Core.csproj.CoreCompileInputs.cache
+/workspaces/auth-micro/auth-service/src/AuthService.Core/obj/Debug/net8.0/AuthService.Core.sourcelink.json

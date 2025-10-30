@@ -1,0 +1,55 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v1
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore src/AuthService.Api/AuthService.Api.csproj
+
+      - name: Build
+        run: dotnet build src/AuthService.Api/AuthService.Api.csproj --configuration Release --no-restore
+
+      - name: Run tests
+        run: dotnet test src/AuthService.Tests/AuthService.Tests.csproj --configuration Release --no-build --verbosity normal
+
+      - name: Publish
+        run: dotnet publish src/AuthService.Api/AuthService.Api.csproj --configuration Release --output ./publish
+
+      - name: Build Docker image
+        run: |
+          docker build -t auth-service:latest -f docker/Dockerfile .
+
+      - name: Push Docker image
+        run: |
+          echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+          docker tag auth-service:latest your-docker-repo/auth-service:latest
+          docker push your-docker-repo/auth-service:latest
+
+      - name: Deploy to Kubernetes
+        run: |
+          kubectl apply -f deployments/k8s/namespace.yaml
+          kubectl apply -f deployments/k8s/auth-secret.yaml
+          kubectl apply -f deployments/k8s/auth-configmap.yaml
+          kubectl apply -f deployments/k8s/auth-deployment.yaml
+          kubectl apply -f deployments/k8s/auth-service.yaml
+          kubectl apply -f deployments/k8s/auth-ingress.yaml
+          kubectl apply -f deployments/k8s/auth-hpa.yaml
+          kubectl apply -f deployments/k8s/networkpolicy.yaml

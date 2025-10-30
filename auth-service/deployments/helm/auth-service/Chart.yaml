@@ -1,0 +1,28 @@
+name: auth-service
+version: 0.1.0
+description: A Helm chart for deploying the authentication service
+type: application
+apiVersion: v2
+appVersion: "1.0.0"
+dependencies:
+  - name: common-library
+    version: 1.0.0
+    repository: https://example.com/charts
+sources:
+  - https://github.com/example/auth-service
+maintainers:
+  - name: Your Name
+    email: your.email@example.com
+keywords:
+  - authentication
+  - microservice
+  - helm
+  - kubernetes
+  - .NET
+  - gRPC
+  - JWT
+  - Oracle
+  - Serilog
+  - two-factor authentication
+  - mobile banking
+```

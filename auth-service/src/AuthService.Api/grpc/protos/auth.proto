@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+option csharp_namespace = "AuthService.Api.grpc.protos";
+
+package auth;
+
+// The AuthService service definition.
+service AuthService {
+    // User login
+    rpc Login(LoginRequest) returns (LoginResponse);
+    
+    // User registration
+    rpc Register(RegisterRequest) returns (RegisterResponse);
+    
+    // Verify OTP
+    rpc VerifyOtp(VerifyOtpRequest) returns (VerifyOtpResponse);
+    
+    // Get user information
+    rpc GetUserInfo(GetUserInfoRequest) returns (GetUserInfoResponse);
+}
+
+// The request message for user login
+message LoginRequest {
+    string username = 1;
+    string password = 2;
+}
+
+// The response message for user login
+message LoginResponse {
+    string token = 1;
+    string refreshToken = 2;
+}
+
+// The request message for user registration
+message RegisterRequest {
+    string username = 1;
+    string password = 2;
+    string email = 3;
+}
+
+// The response message for user registration
+message RegisterResponse {
+    string userId = 1;
+    string message = 2;
+}
+
+// The request message for OTP verification
+message VerifyOtpRequest {
+    string userId = 1;
+    string otp = 2;
+}
+
+// The response message for OTP verification
+message VerifyOtpResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+// The request message for getting user information
+message GetUserInfoRequest {
+    string userId = 1;
+}
+
+// The response message for getting user information
+message GetUserInfoResponse {
+    string userId = 1;
+    string username = 2;
+    string email = 3;
+    repeated string roles = 4;
+}
